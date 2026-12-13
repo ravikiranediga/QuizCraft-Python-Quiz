@@ -1,0 +1,31 @@
+
+What is Python?|A programming language
+Who developed Python?|Guido van Rossum
+Is Python a compiled or interpreted language?|Interpreted
+What is the extension of a Python file?|.py
+Which keyword is used to define a function?|def
+Which function is used to display output?|print
+Which function is used to get user input?|input
+Which keyword is used for conditional statements?|if
+Which loop is used to iterate over a sequence?|for
+Which keyword is used to stop a loop?|break
+Which keyword skips the current iteration?|continue
+Which data type stores True or False?|bool
+Which data type stores key-value pairs?|dictionary
+Which data type stores unique elements?|set
+Which data type is ordered and immutable?|tuple
+Which data type is ordered and mutable?|list
+Which symbol is used for single-line comments?|#
+Which operator is used for exponentiation?|**
+Which operator is used for floor division?|//
+Which function returns the length of a list?|len
+Which method converts a string to lowercase?|lower
+Which method removes surrounding whitespace?|strip
+Which method adds an element to a list?|append
+Which keyword is used to handle exceptions?|try
+Which block executes when an exception occurs?|except
+Which keyword is used to create a class?|class
+What does OOP stand for?|Object Oriented Programming
+Which function returns the data type of a variable?|type
+Which keyword is used to return a value from a function?|return
+Which keyword is used to import a module?|import
