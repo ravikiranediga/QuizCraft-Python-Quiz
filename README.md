@@ -1,154 +1,185 @@
 # QuizCraft – Python Terminal Quiz Application
 
-A simple, interactive command-line quiz application developed using Python. QuizCraft reads questions and answers from a text file, presents them in random order, evaluates user responses, and displays the final score with a review of incorrect answers.
+A beginner-friendly terminal-based quiz application developed using Python. QuizCraft allows users to select quiz decks, answer typed and multiple-choice questions, track their scores, and save individual player progress using JSON files.
 
-## 🎯 Project Overview
+## Project Overview
 
-QuizCraft is a beginner-friendly Python project developed as part of **Week 1 of my SkillMe Python Internship**.
+QuizCraft is a command-line quiz application designed to make learning Python and Data Structures more interactive.
 
-The application provides a terminal-based quiz experience using questions stored in an external text file. It helps users practise Python interview questions while demonstrating fundamental programming concepts.
+The application supports multiple quiz decks, multiple-choice questions (MCQs), typed answers, score calculation, and persistent player statistics.
 
-## ✨ Features
+## Features
 
-- **File Handling:** Loads questions and answers from `questions.txt`.
-- **Randomized Questions:** Shuffles questions using Python's `random` module.
-- **Flexible Quiz:** Allows users to choose the number of questions.
-- **Answer Validation:** Accepts answers regardless of uppercase or lowercase letters and extra surrounding spaces.
-- **Score Calculation:** Displays correct answers, incorrect answers, and final percentage.
-- **Answer Review:** Shows incorrect questions along with their correct answers.
-- **Play Again:** Allows users to restart the quiz without restarting the application.
-- **Error Handling:** Skips blank and incorrectly formatted lines and handles missing files.
+- **Multiple Quiz Decks:** Choose between Python and Data Structures (DSA) quizzes.
+- **Typed Questions:** Enter answers directly through the terminal.
+- **Multiple-Choice Questions:** Select answers using A, B, C, or D.
+- **Score Calculation:** Displays total score, percentage, and incorrect answers.
+- **Player Management:** Each player has separate saved statistics.
+- **Progress Tracking:** Stores quiz attempts and best scores.
+- **Persistent Storage:** Saves progress in `progress.json`.
+- **Statistics Dashboard:** Displays attempts and best scores for each deck.
+- **Automatic Progress File Creation:** Creates `progress.json` if it does not exist.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
-- Python 3
-- Random Module
-- File Handling
-- Lists and Dictionaries
-- Functions
-- Loops and Conditional Statements
-- Exception Handling
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| JSON | Quiz questions and progress storage |
+| OOP | Question, Deck, and QuizSession classes |
+| File Handling | Reading and writing JSON files |
+| VS Code | Development environment |
+| PowerShell | Running the application |
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 QuizCraft/
 │
 ├── main.py
+├── models.py
+├── storage.py
+├── decks.json
+├── progress.json
 ├── questions.txt
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
-## ⚙️ Installation and Setup
+### File Description
 
-### 1. Clone the Repository
+| File | Description |
+|---|---|
+| `main.py` | Main menu, player input, deck selection, and application flow |
+| `models.py` | Question, Deck, and QuizSession classes |
+| `storage.py` | Loads decks, saves progress, and updates player statistics |
+| `decks.json` | Contains quiz decks and questions |
+| `progress.json` | Stores player attempts, scores, and history |
+| `questions.txt` | Text-based question file from the Week 1 version |
+| `README.md` | Project documentation |
+
+## Object-Oriented Programming
+
+### 1. Question Class
+
+Represents an individual quiz question.
+
+- Stores question text, correct answer, and optional choices.
+- Uses the `check()` method to validate user answers.
+
+### 2. Deck Class
+
+Represents a collection of quiz questions.
+
+- Creates Question objects from JSON data.
+- Organizes questions under a deck name.
+
+### 3. QuizSession Class
+
+Manages one quiz session.
+
+- Displays questions and answer options.
+- Accepts user responses.
+- Calculates scores and percentages.
+- Returns quiz results after completion.
+
+## How Progress Storage Works
+
+QuizCraft uses JSON files to maintain quiz data.
+
+- `decks.json` stores quiz questions.
+- `progress.json` stores player statistics.
+- Each player has separate records.
+- Each deck tracks the number of attempts and the highest percentage score.
+
+Example progress structure:
+
+```json
+{
+    "Ravi": {
+        "Python": {
+            "attempts": 2,
+            "best_score": 80.0,
+            "history": []
+        }
+    }
+}
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later
+- Visual Studio Code or another Python editor
+
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/QuizCraft-Python-Quiz.git
+git clone https://github.com/ravikiranediga/QuizCraft-Python-Quiz.git
 ```
 
-### 2. Navigate to the Project Folder
+### Step 2: Open the Project Folder
 
 ```bash
 cd QuizCraft-Python-Quiz
 ```
 
-### 3. Run the Application
+### Step 3: Run the Application
 
 ```bash
 python main.py
 ```
 
-No external libraries are required. The project uses Python's built-in modules.
+No external runtime libraries are required.
 
-## 📝 Question File Format
-
-Questions are stored in `questions.txt` using the following format:
+## Application Menu
 
 ```text
-What is Python?|A programming language
-Which keyword defines a function?|def
-Which data type stores True or False?|bool
+========================================
+       QUIZCRAFT - MAIN MENU
+========================================
+1. Choose and play a deck
+2. View my statistics
+3. Quit
+========================================
+Enter your choice:
 ```
 
-Each line contains a question and its answer separated by a pipe (`|`) symbol.
+### How to Use
 
-## 💻 Sample Output
+1. Start the application.
+2. Enter your player name.
+3. Select a quiz deck.
+4. Answer typed or multiple-choice questions.
+5. View your final score.
+6. Select option 2 to view your statistics.
+7. Restart the application to verify saved progress.
 
-```text
-===================================
-          QUIZCRAFT
-      Python Terminal Quiz
-===================================
-
-How many questions would you like? (1-30): 3
-
-Question 1/3
-What is Python?
-Your answer: A programming language
-Correct!
-
-Question 2/3
-Which keyword defines a function?
-Your answer: def
-Correct!
-
-Question 3/3
-Which data type stores True or False?
-Your answer: string
-Incorrect!
-
-===================================
-             QUIZ RESULTS
-===================================
-Total Questions : 3
-Correct Answers : 2
-Wrong Answers   : 1
-Percentage      : 66.67%
-===================================
-```
-
-*Sample output is illustrative.*
-
-## 📚 Concepts Practised
+## Learning Outcomes
 
 Through this project, I practised:
 
-- Reading and parsing text files.
-- Creating and using Python functions.
-- Working with lists and dictionaries.
-- Implementing `for` and `while` loops.
-- Applying conditional statements.
-- Validating and comparing user input.
-- Handling errors and exceptions.
-- Generating random question sequences.
+- Python object-oriented programming.
+- Creating and using classes and methods.
+- Modular programming using separate Python files.
+- JSON data handling.
+- File reading and writing.
+- Input validation and conditional logic.
+- Score calculation and progress tracking.
+- Building an interactive terminal application.
 
-## 🚀 Future Improvements
+## Internship
 
-- Add multiple-choice questions (MCQs).
-- Support multiple accepted answers.
-- Add difficulty levels (Beginner, Intermediate, Advanced).
-- Introduce a timer for each question.
-- Store quiz history and previous scores.
-- Add subject-wise question categories.
+Developed as part of the **SkillMe Remote Python Internship – Week 1 and Week 2**.
 
-## 🎓 Internship Milestone
-
-**Programme:** SkillMe Python Internship  
-**Milestone:** Week 1 – Terminal Quiz from a Text File  
-**Project:** QuizCraft – Python Terminal Quiz Application  
-**Level:** Beginner
-
-## 👨‍💻 Author
+## Author
 
 **Ravi Kiran Ediga**
 
 - GitHub: https://github.com/ravikiranediga
-- LinkedIn: https://linkedin.com/in/ravikiranediga/
+- LinkedIn: https://www.linkedin.com/in/ravikiranediga/
 
 ---
 
-*Built with Python as part of my journey towards becoming a Software and AI Engineer.*
-
-#Python #PythonProjects #SkillMe #PythonInternship #QuizApplication
+**Project:** QuizCraft – Python Terminal Quiz Application  
+**Status:** Week 2 implementation completed and manually tested.
