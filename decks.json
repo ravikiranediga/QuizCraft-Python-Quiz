@@ -1,0 +1,53 @@
+
+{
+  "Python": [
+    {
+      "text": "Who developed Python?",
+      "answer": "guido van rossum"
+    },
+    {
+      "text": "Which keyword is used to define a function?",
+      "answer": "B",
+      "choices": ["function", "def", "define", "fun"]
+    },
+    {
+      "text": "Which data type stores key-value pairs?",
+      "answer": "C",
+      "choices": ["List", "Tuple", "Dictionary", "Set"]
+    },
+    {
+      "text": "Which symbol is used for comments in Python?",
+      "answer": "#"
+    },
+    {
+      "text": "Which function returns the length of a list?",
+      "answer": "A",
+      "choices": ["len()", "size()", "count()", "length()"]
+    }
+  ],
+  "DSA": [
+    {
+      "text": "Which data structure follows FIFO?",
+      "answer": "B",
+      "choices": ["Stack", "Queue", "Tree", "Graph"]
+    },
+    {
+      "text": "Which data structure follows LIFO?",
+      "answer": "stack"
+    },
+    {
+      "text": "What is the time complexity of binary search?",
+      "answer": "C",
+      "choices": ["O(n)", "O(1)", "O(log n)", "O(n²)"]
+    },
+    {
+      "text": "Which data structure uses nodes and edges?",
+      "answer": "graph"
+    },
+    {
+      "text": "Which data structure is used in BFS?",
+      "answer": "A",
+      "choices": ["Queue", "Stack", "Array", "Heap"]
+    }
+  ]
+}
