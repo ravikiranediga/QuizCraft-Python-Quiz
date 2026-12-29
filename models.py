@@ -2,6 +2,7 @@
 from datetime import datetime
 
 
+
 class Question:
     """Represents one quiz question."""
 
@@ -11,15 +12,12 @@ class Question:
         self.choices = choices or []
 
     def check(self, user_answer):
-        """Check a typed answer or multiple-choice answer."""
-
+        """Check typed or multiple-choice answers."""
         user_answer = user_answer.strip()
 
-        # Multiple-choice question
         if self.choices:
             return user_answer.upper() == self.answer.upper()
 
-        # Typed-answer question
         return user_answer.lower() == self.answer.lower()
 
 
@@ -36,6 +34,7 @@ class Deck:
             )
             for item in questions
         ]
+
 
 
 class QuizSession:

@@ -112,3 +112,16 @@ def update_player_stats(progress, player_name, result):
     deck_stats["history"].append(history_record)
 
     return progress
+def save_decks(decks, path=DECKS_FILE):
+    """Save all quiz decks to the JSON file."""
+    try:
+        with open(path, "w", encoding="utf-8") as file:
+            json.dump(decks, file, indent=4, ensure_ascii=False)
+
+        print("\nDeck saved successfully!")
+
+    except (OSError, TypeError) as error:
+        print("\nUnable to save deck:", error)
+        return False
+
+    return True
